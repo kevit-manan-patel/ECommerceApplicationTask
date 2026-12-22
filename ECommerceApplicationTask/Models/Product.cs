@@ -26,7 +26,6 @@ namespace ECommerceApplicationTask.Models
         [MaxLength(500)]
         public string ImageUrl { get; set; } = string.Empty;
 
-
         [Range(0,5)]
         public Decimal? ProductRating { get; set; }
 
