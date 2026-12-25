@@ -8,7 +8,7 @@ namespace ECommerceApplicationTask.Models
 
         [Required]
         [MaxLength(50)]
-        public string ProductName { get; set; }
+        public string ProductName { get; set; } = string.Empty;
 
         [Required]
         [Range(0.01,100000)]

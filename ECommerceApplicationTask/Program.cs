@@ -1,6 +1,8 @@
 using ECommerceApplicationTask.Data;
 using ECommerceApplicationTask.Middleware;
 using ECommerceApplicationTask.Models;
+using ECommerceApplicationTask.Services;
+using ECommerceApplicationTask.Services.InterFaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +23,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IProductService, ProductService>();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -47,8 +51,6 @@ builder.Services.AddAuthentication(options =>
              builder.Configuration["Jwt:Key"]!))
  };
 });
-
-    
 
 var app = builder.Build();
 
