@@ -1,7 +1,6 @@
-﻿using ECommerceApplicationTask.Data;
-using ECommerceApplicationTask.DTOs;
+﻿using ECommerceApplicationTask.DTOs;
+using ECommerceApplicationTask.Services.InterFaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace ECommerceApplicationTask.Controllers
 {
@@ -9,47 +8,60 @@ namespace ECommerceApplicationTask.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IProductService _productService;
 
-        
-        public ProductController(AppDbContext context)
+        public ProductController(IProductService productService)
         {
-            _context = context;
+            _productService = productService;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllProducts()
         {
-            var getProducts = await _context.Products.ToListAsync();
-            return Ok(getProducts);
+            var products = await _productService.GetAllProducts();
+            return Ok(products);
+
         }
 
-        [HttpDelete("{Id:int}")]
-        public async Task<IActionResult> DeleteProducts(int Id)
-        {
-            var FindId = await _context.Products.FindAsync(Id);
 
-            if(FindId == null)
+        [HttpGet("{id:int}")]
+
+        public async Task<IActionResult> GetProductById(int id)
+        {
+            var product = await _productService.GetProductById(id);
+
+            if (product == null)
             {
-                return NotFound("Product not Found!!!");
+                return NotFound("Product Not Found");
             }
 
-            _context.Products.Remove(FindId);
-
-            await _context.SaveChangesAsync();
-                
-            return Ok("Record Deleted Succesfully.");
+            return Ok(product);
         }
 
-        [HttpPost("")]
+        [HttpPost]
         public async Task<IActionResult> InsertProducts(ProductDTO dto)
         {
 
+            var product = await _productService.InsertProduct(dto);
 
-            await _context.SaveChangesAsync();
-
-            return Ok();
+            return CreatedAtAction(
+                nameof(GetProductById),
+                new { id = product.ProductId },
+                product);
         }
 
+        [HttpDelete("{id:int}")]
+
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            var product = await _productService.DeleteProduct(id);
+            if(!product)
+            {
+                return NotFound("Product not found.");
+            }
+
+            return Ok("Product Deleted Successfully");
+        }
+        
     }
 }
