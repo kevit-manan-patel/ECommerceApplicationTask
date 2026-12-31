@@ -41,7 +41,7 @@ namespace ECommerceApplicationTask.Services
         public async Task<bool> DeleteProduct(int id)
         {
 
-            var product = await _context.Products.FindAsync();
+            var product = await _context.Products.FindAsync(id);
 
             if (product == null)
             {

@@ -23,7 +23,6 @@ namespace ECommerceApplicationTask.Controllers
 
         }
 
-
         [HttpGet("{id:int}")]
 
         public async Task<IActionResult> GetProductById(int id)
@@ -50,7 +49,7 @@ namespace ECommerceApplicationTask.Controllers
                 product);
         }
 
-        [HttpDelete("{id:int}")]
+        [HttpDelete("{id:int}")]    
 
         public async Task<IActionResult> DeleteProduct(int id)
         {

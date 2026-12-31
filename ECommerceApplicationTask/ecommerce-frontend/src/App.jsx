@@ -1,13 +1,58 @@
-import './App.css'
+import { useState } from "react";
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
 
-function App() {
-  
+import Navbar from "./components/Navbar";
+import Products from "./pages/Products";
 
-  return (
-    <>
-      
-    </>
-  )
+import "./App.css";
+
+function AppContent() {
+
+    const [searchTerm, setSearchTerm] = useState("");
+
+    return (
+        <>
+            <Navbar
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+            />
+            <Routes>
+
+                <Route
+                    path="/"
+                    element={
+                        <Products searchTerm={searchTerm} />
+                    }
+                />
+
+                <Route
+                    path="/product"
+                    element={
+                        <Products searchTerm={searchTerm} />
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/" replace />}
+                />
+
+            </Routes>
+        </>
+    );
 }
 
-export default App
+function App() {
+    return (
+        <BrowserRouter>
+            <AppContent />
+        </BrowserRouter>
+    );
+}
+
+export default App;
