@@ -20,7 +20,6 @@ namespace ECommerceApplicationTask.Controllers
         {
             var products = await _productService.GetAllProducts();
             return Ok(products);
-
         }
 
         [HttpGet("{id:int}")]
