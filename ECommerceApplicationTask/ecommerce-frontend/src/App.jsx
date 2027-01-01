@@ -5,6 +5,7 @@ import {
     Route,
     Navigate
 } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
 import Navbar from "./components/Navbar";
 import Products from "./pages/Products";
@@ -51,6 +52,7 @@ function App() {
     return (
         <BrowserRouter>
             <AppContent />
+            <Toaster position="top-right" />
         </BrowserRouter>
     );
 }

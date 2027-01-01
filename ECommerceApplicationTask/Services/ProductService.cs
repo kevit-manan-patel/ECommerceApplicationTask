@@ -33,9 +33,20 @@ namespace ECommerceApplicationTask.Services
             return product;
         }
 
-        public async Task<List<Product>> GetAllProducts()
+        public async Task<List<ProductDTO>> GetAllProducts()
         {
-            return await _context.Products.ToListAsync();
+            return await _context.Products
+     .Select(p => new ProductDTO
+     {
+         ProductId = p.ProductId,
+         ProductName = p.ProductName,
+         ProductPrice = p.ProductPrice,
+         ProductDescription = p.ProductDescription,
+         StockQuantity = p.StockQuantity,
+         ImageUrl = p.ImageUrl,
+         ProductRating = p.ProductRating
+     })
+     .ToListAsync();
         }
 
         public async Task<bool> DeleteProduct(int id)

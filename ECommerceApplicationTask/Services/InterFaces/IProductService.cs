@@ -6,7 +6,7 @@ namespace ECommerceApplicationTask.Services.InterFaces
     {
         Task<Product> InsertProduct(ProductDTO dto);
 
-        Task<List<Product>> GetAllProducts();
+        Task<List<ProductDTO>> GetAllProducts();
 
         Task<Product?> GetProductById(int id);
 

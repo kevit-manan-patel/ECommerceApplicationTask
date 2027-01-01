@@ -21,9 +21,9 @@ log("STATUS:", response.status);
     throw error;
 }
 
-    };
+};
 
     export const getProductById = async (id) => {
         const response = await api.get(`/api/Product/${id}`);
         return response.data;
-    };
+    };   

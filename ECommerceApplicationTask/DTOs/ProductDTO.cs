@@ -4,6 +4,8 @@ namespace ECommerceApplicationTask.DTOs
 {
     public class ProductDTO
     {
+        public int ProductId { get; set; }
+
         [MaxLength(50)]
         public string ProductName { get; set; } = string.Empty;
 
